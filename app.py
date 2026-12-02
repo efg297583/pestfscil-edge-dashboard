@@ -131,7 +131,7 @@ def init_db():
 
 init_db()
 
-app = FastAPI(title="PestFSCIL-Edge Cloud Sync & Dashboard", version="2.1.0")
+app = FastAPI(title="PestFSCIL-Edge Cloud Sync & Dashboard", version="2.2.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -193,7 +193,8 @@ def health():
     return {
         "status": "ok",
         "service": "PestFSCIL-Edge Cloud Sync API",
-        "version": "2.1.0",
+        "version": "2.2.0",
+        "calibration": "Pade-Wiener (2 / (1 + gamma_K))",
         "storage": "PostgreSQL (Permanent)" if USE_POSTGRES else "SQLite (Local)",
     }
 

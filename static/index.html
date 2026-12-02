@@ -71,7 +71,7 @@
       <h1>PestFSCIL-Edge — Cloud Sync &amp; Field Monitoring</h1>
       <p>Zero-Replay Offline-First Android App ↔ Real-Time Agricultural Pest Registry</p>
     </div>
-    <div class="pill"><span class="dot"></span> API Connected • Auto-Refresh 10s</div>
+    <div class="pill"><span class="dot"></span> <span id="storageBadge">API Connected</span> • Auto-Refresh 10s</div>
   </header>
 
   <main>
@@ -84,7 +84,7 @@
       <div class="kpi">
         <div class="kpi-label">Mobile-Enrolled Novel</div>
         <div class="kpi-val" id="kpiNovel">—</div>
-        <div class="kpi-sub">Synced via Theorem-1 prototypes</div>
+        <div class="kpi-sub">Synced via Padé-Wiener prototypes</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Field Detections</div>
@@ -142,7 +142,8 @@
 
     <div class="api-box">
       <strong>Mobile Sync Endpoint URL:</strong> <span id="endpointUrl"></span><br />
-      Paste this URL inside the <strong>PestFSCIL-Edge Android App → Cloud Sync</strong> tab to sync offline-enrolled novel pests &amp; detections!
+      <strong>Edge Package:</strong> Dual FP16 MobileNetV3Small (3.70 MB) + O(D²) Block-Diagonal Whitening (2.53 MB RAM) = 6.23 MB Total • Zero-Replay Padé-Wiener Calibration<br />
+      Paste this URL inside the <strong>PestFSCIL-Edge Android App → Library &amp; Cloud Sync</strong> tab to sync offline-enrolled novel pests &amp; detections!
     </div>
   </main>
 
@@ -156,11 +157,14 @@
           fetch('/api/detections').then(r => r.json())
         ]);
 
+        if (spRes.storage) {
+          document.getElementById('storageBadge').textContent = spRes.storage;
+        }
         document.getElementById('kpiTotal').textContent = spRes.totalCount;
         document.getElementById('kpiSplit').textContent = `${spRes.baseCount} Base + ${spRes.novelCount} Mobile-Enrolled`;
         document.getElementById('kpiNovel').textContent = spRes.novelCount;
         document.getElementById('kpiDetections').textContent = detRes.totalDetections;
-        document.getElementById('kpiLatency').textContent = detRes.totalDetections > 0 ? `${detRes.avgLatencyMs} ms` : '13.8 ms';
+        document.getElementById('kpiLatency').textContent = detRes.totalDetections > 0 ? `${detRes.avgLatencyMs} ms` : '—';
 
         const allSp = [...spRes.novelSpecies, ...spRes.baseSpecies];
         const spBody = document.getElementById('speciesBody');
